@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusFind — Westbrook University Lost &amp; Found</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#/browse" class="brand" aria-label="CampusFind home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+            <path d="M11 8v6M8 11h6"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>CampusFind</strong>
+          <small>Westbrook University</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#/browse" class="nav-link" data-route="browse">Browse</a>
+        <a href="#/report" class="nav-link" data-route="report">Report Item</a>
+        <a href="#/saved" class="nav-link" data-route="saved">
+          Saved <span class="nav-badge" id="saved-count-desktop">0</span>
+        </a>
+        <a href="#/locations" class="nav-link" data-route="locations">Drop-off Desks</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#/report?type=lost" class="btn btn-primary btn-sm header-cta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          Report Item
+        </a>
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#/browse" class="mobile-nav-link" data-route="browse">Browse Listings</a>
+        <a href="#/report" class="mobile-nav-link" data-route="report">Report Lost or Found</a>
+        <a href="#/saved" class="mobile-nav-link" data-route="saved">
+          Saved Items <span class="nav-badge" id="saved-count-mobile">0</span>
+        </a>
+        <a href="#/locations" class="mobile-nav-link" data-route="locations">Drop-off Desks</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container main-content" tabindex="-1">
+    <!-- Dynamic views are rendered here by app.js -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>CampusFind</strong> — Westbrook University Student Lost &amp; Found Prototype
+        <p class="footer-note">Demo data stored locally in your browser. No real personal information is transmitted.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#/browse">Browse</a>
+        <a href="#/report">Report</a>
+        <a href="#/locations">Drop-off Desks</a>
+        <button type="button" class="link-btn" id="reset-demo-btn">Reset Demo Data</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Claim / Contact Modal -->
+  <div class="modal-backdrop" id="contact-modal" hidden role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="contact-modal-title">Claim or Message</h2>
+          <p class="modal-subtitle" id="contact-modal-item-name"></p>
+        </div>
+        <button type="button" class="icon-btn" id="close-contact-modal" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <form id="contact-form" class="form-stack">
+        <div class="field">
+          <label for="contact-sender-name">Your Name</label>
+          <input type="text" id="contact-sender-name" name="senderName" placeholder="e.g., Maya Patel" required />
+        </div>
+        <div class="field">
+          <label for="contact-sender-email">Campus Email</label>
+          <input type="email" id="contact-sender-email" name="senderEmail" placeholder="you@westbrook.edu" required />
+        </div>
+        <div class="field">
+          <label for="contact-message">Message / Proof of Ownership</label>
+          <textarea id="contact-message" name="message" rows="4" placeholder="Describe a unique detail (sticker, scratch, lock screen, initials) so we can verify it's yours..." required></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-contact-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
